@@ -1,4 +1,4 @@
-#import  libraries
+#import libraries
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 import faiss
@@ -22,7 +22,7 @@ df = df.dropna(subset=["question", "answers"])
 df = df.drop_duplicates(subset=["question", "answers"])
 df = df.reset_index(drop=True)
 
-#crate documents from questions and answers
+#create documents from questions and answers
 documents = (
     "Question: " + df["question"].astype(str) +
     "\nAnswer: " + df["answers"].astype(str)
@@ -100,18 +100,6 @@ Answer:
 
     return answer
 
-#test the retrieval and answer generation
-query = "Who is Justin Bieber's brother?"
-
-results = retrieve_document(query)
-
-for doc, score in results:
-    print(f"Score: {score:.4f}, Document: {doc}")
-    print("----------")
-
-response = generate_answer(query)
-
-print("Generated Answer:", response)
 #create a Gradio interface for the chatbot
 def chatbot_interface(query):
     answer = generate_answer(query)
